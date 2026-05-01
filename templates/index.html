@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ symbol }} Futures (Testnet)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="card header">
+        <h1>{{ symbol }} Futures (Testnet)</h1>
+        <p class="muted">Data source: Binance Futures testnet REST API</p>
+        <div class="price-wrap">
+          <span class="label">Last Price</span>
+          <strong id="last-price">--</strong>
+        </div>
+        <p class="muted" id="updated-at">Updated: --</p>
+      </header>
+
+      <section class="grid">
+        <article class="card">
+          <h2>24h Stats</h2>
+          <div class="stats">
+            <div><span>Change</span><strong id="change">--</strong></div>
+            <div><span>Change %</span><strong id="change-percent">--</strong></div>
+            <div><span>High</span><strong id="high">--</strong></div>
+            <div><span>Low</span><strong id="low">--</strong></div>
+            <div><span>Volume</span><strong id="volume">--</strong></div>
+            <div><span>Quote Volume</span><strong id="quote-volume">--</strong></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Order Book (Top 10)</h2>
+          <div class="tables">
+            <div>
+              <h3>Bids</h3>
+              <table>
+                <thead><tr><th>Price</th><th>Qty</th></tr></thead>
+                <tbody id="bids-body"></tbody>
+              </table>
+            </div>
+            <div>
+              <h3>Asks</h3>
+              <table>
+                <thead><tr><th>Price</th><th>Qty</th></tr></thead>
+                <tbody id="asks-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Recent Trades</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Side</th>
+              </tr>
+            </thead>
+            <tbody id="trades-body"></tbody>
+          </table>
+        </article>
+      </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
